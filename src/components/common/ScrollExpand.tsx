@@ -97,9 +97,12 @@ export const ScrollExpand: React.FC<ScrollExpandProps> = ({
     if (!frame || !media) return;
 
     const c = propsRef.current;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    const baseWidth = isMobile ? Math.max(c.startWidth, 86) : c.startWidth;
+    const baseHeight = isMobile ? Math.max(c.startHeight, 56) : c.startHeight;
     const e = smoothstep(0, 1, p);
-    const w = c.startWidth + (100 - c.startWidth) * e;
-    const h = c.startHeight + (100 - c.startHeight) * e;
+    const w = baseWidth + (100 - baseWidth) * e;
+    const h = baseHeight + (100 - baseHeight) * e;
     const ix = Math.max(0, (100 - w) / 2);
     const iy = Math.max(0, (100 - h) / 2);
     const r = c.startRadius + (c.endRadius - c.startRadius) * e;

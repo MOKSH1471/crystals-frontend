@@ -124,7 +124,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <strong style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--ink)' }}>Phone & WhatsApp</strong>
-                    <span style={{ fontSize: '0.875rem', color: 'var(--stone-muted)' }}>+91 98765 43210 (Mon - Sat, 10am - 7pm)</span>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--stone-muted)' }}>+91 7596 810 148 (Mon - Sat, 10am - 7pm)</span>
                   </div>
                 </div>
 

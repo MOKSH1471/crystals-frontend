@@ -134,7 +134,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <strong style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--ink)' }}>Sanctum Studio</strong>
-                    <span style={{ fontSize: '0.875rem', color: 'var(--stone-muted)' }}>Crystals For You, Sacred Commerce Hub, Mumbai, Maharashtra 400001</span>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--stone-muted)' }}>FLAT No.4, Daga House, VINAY BHAWAN, DagaHouse 2nd Floor, 36/1, Jatindas Rd, Kolkata, West Bengal 700029</span>
                   </div>
                 </div>
               </div>

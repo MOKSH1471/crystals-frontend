@@ -144,6 +144,7 @@ export const ProductDetail: React.FC = () => {
 
         {/* 2-Column Product Grid */}
         <div
+          className="mobile-grid-1"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
@@ -284,6 +285,7 @@ export const ProductDetail: React.FC = () => {
 
             {/* Trust Assurances */}
             <div
+              className="mobile-stack-1"
               style={{
                 background: 'var(--ivory-raised)',
                 border: '1px solid var(--line-hairline)',

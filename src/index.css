@@ -576,3 +576,66 @@ body.navbar-hidden .site-header {
 footer .brand-logo-img {
   filter: invert(1) brightness(3);
 }
+
+/* ── Mobile-Only Optimizations (Laptop/PC >768px completely untouched) ─────── */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .input-field {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    min-height: 44px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .mobile-grid-1 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.75rem !important;
+  }
+
+  .nav-sheet-panel {
+    max-width: 88vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobile-stack-1 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .hero-heading {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .section-heading {
+    font-size: 1.6rem;
+  }
+
+  .btn-lg {
+    padding: 0.9rem 1.4rem;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  .mobile-shop-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+  }
+}

@@ -25,6 +25,7 @@ export const HeroSection: React.FC = () => {
     <section className="aurora-bg" style={{ position: 'relative', overflow: 'hidden', padding: '3.5rem 0 3rem' }}>
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div
+          className="mobile-grid-1"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',

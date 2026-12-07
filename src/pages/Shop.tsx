@@ -225,6 +225,7 @@ export const Shop: React.FC = () => {
 
         {/* Product Grid */}
         <div
+          className="mobile-shop-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',

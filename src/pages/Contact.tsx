@@ -91,6 +91,7 @@ export const Contact: React.FC = () => {
         </FadeContent>
 
         <div
+          className="mobile-grid-1"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',

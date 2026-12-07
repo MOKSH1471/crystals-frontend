@@ -1,0 +1,18 @@
+.shiny-text {
+  display: inline-block;
+  color: var(--gold-deep);
+}
+
+.shiny-text--gold {
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    var(--gold-deep) 0%,
+    var(--gold-primary) 50%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}

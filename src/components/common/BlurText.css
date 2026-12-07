@@ -1,0 +1,17 @@
+.blur-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  row-gap: 0.2em;
+}
+
+.blur-text__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition-property: opacity, transform;
+}
+
+.blur-text--in-view .blur-text__word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}

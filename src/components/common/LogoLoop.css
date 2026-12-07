@@ -1,0 +1,51 @@
+.logo-loop-container {
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.logo-loop-container::before,
+.logo-loop-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logo-loop-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--ivory-base, #FAF6EE), transparent);
+}
+
+.logo-loop-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--ivory-base, #FAF6EE), transparent);
+}
+
+.logo-loop-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3rem;
+  min-width: 100%;
+  animation: logoLoopScroll 28s linear infinite;
+}
+
+.logo-loop-container:hover .logo-loop-track {
+  animation-play-state: paused;
+}
+
+@keyframes logoLoopScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}

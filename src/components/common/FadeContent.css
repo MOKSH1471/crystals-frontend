@@ -1,0 +1,9 @@
+.fade-content {
+  opacity: 0;
+  transition-property: opacity, transform;
+}
+
+.fade-content--in-view {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}

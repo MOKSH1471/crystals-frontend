@@ -1,0 +1,578 @@
+:root {
+  /* ── Color Tokens: Antique Gold on Ivory (Light Theme) ─────────────────── */
+  --ivory-base: #FBF8F1;
+  --ivory-raised: #F3EEE1;
+  --ivory-card: #FFFFFF;
+  --ink: #1E1A12;
+  --ink-secondary: #4A4438;
+  --stone-muted: #8A8172;
+  --gold-primary: #B08D42;
+  --gold-bright: #E4C97A;
+  --gold-deep: #7A5A24;
+  --gold-tint: rgba(176, 141, 66, 0.08);
+  --gold-glow: rgba(228, 201, 122, 0.25);
+  --line-hairline: #E4DCC8;
+  --line-subtle: #EDE6D6;
+  --success-sage: #6E7F5C;
+  --alert-clay: #B5563A;
+
+  /* Theme-aware UI component colors */
+  --header-bg: rgba(251, 248, 241, 0.94);
+  --announcement-bg: var(--ink);
+  --trust-marquee-bg: rgba(255, 255, 255, 0.6);
+  --card-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --modal-bg: #FFFFFF;
+  --modal-overlay: rgba(30, 26, 18, 0.55);
+  --footer-bg: #1E1A12;
+  --footer-text: #FBF8F1;
+  --skeleton-start: #F3EEE1;
+  --skeleton-mid: #EBE4D5;
+  --aurora-glow-1: rgba(228, 201, 122, 0.15);
+  --aurora-glow-2: rgba(176, 141, 66, 0.08);
+  --aurora-glow-3: rgba(228, 201, 122, 0.1);
+
+  /* ── Typography Tokens ─────────────────────────────────────────────────── */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* ── Layout & Radii ────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ───────────────────────────────────────────────────────────── */
+  --shadow-subtle: 0 4px 20px -2px rgba(30, 26, 18, 0.05);
+  --shadow-card: 0 10px 30px -4px rgba(30, 26, 18, 0.08);
+  --shadow-gold: 0 8px 24px -2px rgba(176, 141, 66, 0.2);
+  --shadow-drawer: -10px 0 40px rgba(30, 26, 18, 0.12);
+
+  /* ── Container & Spacing ───────────────────────────────────────────────── */
+  --max-w-screen: 1320px;
+}
+
+/* ── Dark Mode Theme: Nautical Blue ──────────────────────────────────────── */
+[data-theme="dark"],
+html.dark,
+body.dark {
+  /* Deep Nautical Abyss & Maritime Navy */
+  --ivory-base: #070F1E;
+  --ivory-raised: #0D1B34;
+  --ivory-card: #122444;
+  --ink: #F0F6FC;
+  --ink-secondary: #B2C7E2;
+  --stone-muted: #7893B8;
+  
+  /* Luminous Starlight Gold Accents for Nautical Contrast */
+  --gold-primary: #E5C378;
+  --gold-bright: #F7DF94;
+  --gold-deep: #D4A84B;
+  --gold-tint: rgba(229, 195, 120, 0.14);
+  --gold-glow: rgba(247, 223, 148, 0.32);
+  
+  /* Nautical Blue Borders */
+  --line-hairline: #1D355A;
+  --line-subtle: #172B49;
+  --success-sage: #81A872;
+  --alert-clay: #E07054;
+
+  /* Theme-aware UI component colors */
+  --header-bg: rgba(7, 15, 30, 0.92);
+  --announcement-bg: #0D1B34;
+  --trust-marquee-bg: rgba(13, 27, 52, 0.4);
+  --card-bg: #122444;
+  --input-bg: #0D1B34;
+  --modal-bg: #0F203D;
+  --modal-overlay: rgba(2, 6, 15, 0.75);
+  --footer-bg: #040914;
+  --footer-text: #F0F6FC;
+  --skeleton-start: #0D1B34;
+  --skeleton-mid: #162B4F;
+  --aurora-glow-1: rgba(229, 195, 120, 0.10);
+  --aurora-glow-2: rgba(26, 75, 145, 0.22);
+  --aurora-glow-3: rgba(14, 42, 85, 0.35);
+
+  /* Deep Nautical Oceanic Shadows */
+  --shadow-subtle: 0 4px 20px -2px rgba(1, 5, 14, 0.5);
+  --shadow-card: 0 10px 30px -4px rgba(1, 5, 14, 0.65);
+  --shadow-gold: 0 8px 24px -2px rgba(229, 195, 120, 0.25);
+  --shadow-drawer: -10px 0 40px rgba(1, 5, 14, 0.85);
+}
+
+/* ── Global Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--ivory-base);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background-color: var(--ivory-base);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Typography Utilities ────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+.hero-heading {
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  letter-spacing: -0.02em;
+  font-weight: 350;
+  line-height: 1.1;
+}
+
+.section-heading {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.italic-accent {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-deep);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+/* ── Ambient Aurora Background Mesh ──────────────────────────────────────── */
+.aurora-bg {
+  position: relative;
+  background: radial-gradient(circle at 50% -20%, var(--aurora-glow-1) 0%, transparent 70%),
+              radial-gradient(circle at 10% 40%, var(--aurora-glow-2) 0%, transparent 60%),
+              radial-gradient(circle at 90% 60%, var(--aurora-glow-3) 0%, transparent 60%),
+              var(--ivory-base);
+  transition: background 0.35s ease;
+}
+
+/* ── The Signature Gold Thread ───────────────────────────────────────────── */
+.gold-thread {
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright) 30%, var(--gold-primary) 70%, transparent);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-thread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #FFF7D6, transparent);
+  animation: threadShimmer 4s infinite ease-in-out;
+}
+
+@keyframes threadShimmer {
+  0% { left: -50%; }
+  50%, 100% { left: 150%; }
+}
+
+.gold-thread-center {
+  width: 120px;
+  height: 1.5px;
+  margin: 1.25rem auto;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+/* ── Blue Thread overrides for Dark Mode ───────────────────────────────── */
+[data-theme="dark"] .gold-thread {
+  background: linear-gradient(90deg, transparent, #60A5FA 30%, #3B82F6 70%, transparent);
+}
+
+[data-theme="dark"] .gold-thread::after {
+  background: linear-gradient(90deg, transparent, #E0F2FE, transparent);
+}
+
+[data-theme="dark"] .gold-thread-center {
+  background: linear-gradient(90deg, transparent, #3B82F6, transparent);
+}
+
+/* ── Hiding the Navbar during zoom animation ───────────────────────────── */
+body.navbar-hidden .site-header {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Button Styles ───────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-primary {
+  background-color: var(--gold-primary);
+  color: #070F1E;
+  box-shadow: 0 4px 14px rgba(176, 141, 66, 0.25);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(176, 141, 66, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-hairline);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+  background: var(--gold-tint);
+}
+
+.btn-secondary {
+  background: var(--ivory-raised);
+  color: var(--ink);
+  border: 1px solid var(--line-hairline);
+}
+
+.btn-secondary:hover {
+  background: var(--line-subtle);
+  border-color: var(--gold-primary);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.btn-lg {
+  padding: 1.1rem 2.25rem;
+  font-size: 1.0625rem;
+}
+
+.btn-disabled, .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Form Inputs ─────────────────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  background: var(--input-bg);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-tint);
+}
+
+.input-field::placeholder {
+  color: var(--stone-muted);
+}
+
+.input-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  margin-bottom: 0.35rem;
+}
+
+/* ── Cards & Containers ──────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-w-screen);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line-hairline);
+  border-radius: var(--radius-lg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, background-color 0.3s;
+}
+
+.card:hover {
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.spotlight-card:hover .spotlight-radial {
+  opacity: 1 !important;
+}
+
+/* ── Glow Badges ─────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-gold {
+  background: var(--gold-tint);
+  color: var(--gold-deep);
+  border: 1px solid rgba(176, 141, 66, 0.3);
+}
+
+[data-theme="dark"] .badge-gold {
+  color: var(--gold-bright);
+  border-color: rgba(229, 195, 120, 0.35);
+}
+
+.badge-sage {
+  background: rgba(110, 127, 92, 0.15);
+  color: var(--success-sage);
+  border: 1px solid rgba(110, 127, 92, 0.3);
+}
+
+.badge-clay {
+  background: rgba(181, 86, 58, 0.15);
+  color: var(--alert-clay);
+  border: 1px solid rgba(181, 86, 58, 0.3);
+}
+
+/* ── Shimmer Skeleton Loader ─────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton-start) 25%, var(--skeleton-mid) 50%, var(--skeleton-start) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Price Formatting ────────────────────────────────────────────────────── */
+.price-current {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.price-mrp {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--stone-muted);
+  text-decoration: line-through;
+  margin-left: 0.5rem;
+}
+
+.price-save {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--success-sage);
+}
+
+/* ── Product Card Hover Zoom ─────────────────────────────────────────────── */
+.product-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--ivory-raised);
+  aspect-ratio: 1;
+}
+
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.05);
+}
+
+/* ── Drawer & Overlay ────────────────────────────────────────────────────── */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 990;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  background: var(--ivory-base);
+  box-shadow: var(--shadow-drawer);
+  z-index: 1000;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* ── Mobile Nav Sheet ────────────────────────────────────────────────────── */
+.nav-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-sheet-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 360px;
+  background: var(--ivory-base);
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-sheet-panel.open {
+  transform: translateX(0);
+}
+
+/* ── Custom Scrollbar for Smooth Nautical Look ──────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-hairline);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Brand Logo Styling for Dark Backgrounds ─────────────────────────────── */
+.brand-logo-img {
+  transition: filter 0.3s ease;
+}
+
+/* In dark mode, invert dark text to make it bright and readable */
+[data-theme="dark"] .brand-logo-img {
+  filter: invert(1) brightness(3);
+}
+
+/* The footer is always dark, so always style its logo to be bright and visible */
+footer .brand-logo-img {
+  filter: invert(1) brightness(3);
+}

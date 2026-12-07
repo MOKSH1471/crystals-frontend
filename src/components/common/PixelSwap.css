@@ -1,0 +1,76 @@
+.pixel-swap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  outline: none;
+  background-color: var(--ivory-raised, #F7F3EB);
+}
+
+.pixel-swap__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.pixel-swap__layer--first {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pixel-swap[data-active='true'] .pixel-swap__layer--first {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.pixel-swap__layer--second {
+  z-index: 2;
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.pixel-swap[data-active='true'] .pixel-swap__layer--second {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* ── Hardware-Accelerated Golden Crystal Pixel Mosaic ── */
+.pixel-swap__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 2px;
+  padding: 2px;
+  pointer-events: none;
+}
+
+.pixel-swap__tile {
+  background: radial-gradient(circle, rgba(228, 201, 122, 0.5) 0%, rgba(176, 141, 66, 0.25) 60%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.2) rotate(12deg);
+  border-radius: 4px;
+  transition: opacity 0.18s ease-out, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.pixel-swap[data-active='true'] .pixel-swap__tile {
+  opacity: 0.75;
+  transform: scale(1) rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-swap__layer,
+  .pixel-swap__tile {
+    transition: none !important;
+  }
+}

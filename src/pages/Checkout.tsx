@@ -141,10 +141,20 @@ export const Checkout: React.FC = () => {
       });
       razorpayInstance.open();
     } catch (err: any) {
-      const msg = err.response?.data?.error?.message || 'Failed to initiate checkout. Please check product availability.';
+      const rawMsg = err.response?.data?.error?.message || '';
+      const isAuthErr =
+        err.response?.status === 401 ||
+        rawMsg.toLowerCase().includes('refresh token') ||
+        rawMsg.toLowerCase().includes('unauthorized');
+      const msg = isAuthErr
+        ? 'You need to log in first to complete checkout.'
+        : rawMsg || 'Failed to initiate checkout. Please check product availability.';
       setErrorMessage(msg);
       toast.error(msg);
       setSubmitting(false);
+      if (isAuthErr) {
+        navigate('/login', { state: { from: { pathname: '/checkout' } } });
+      }
     }
   };
 

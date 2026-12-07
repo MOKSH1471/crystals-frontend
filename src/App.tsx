@@ -50,7 +50,14 @@ const AppRoutes: React.FC = () => {
       <Route path="/keychains" element={<Navigate to="/shop?category=key-chains" replace />} />
       <Route path="/anklets" element={<Navigate to="/shop?category=anklets" replace />} />
       <Route path="/product/:slug" element={<ProductDetail />} />
-      <Route path="/checkout" element={<Checkout />} />
+      <Route
+        path="/checkout"
+        element={
+          <RequireAuth>
+            <Checkout />
+          </RequireAuth>
+        }
+      />
       <Route path="/order-success/:id" element={<OrderSuccess />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />

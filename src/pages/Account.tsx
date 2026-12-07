@@ -515,7 +515,7 @@ export const Account: React.FC = () => {
                   <input
                     type="text"
                     required
-                    placeholder="Mumbai"
+                    placeholder="Kolkata"
                     value={newAddress.city}
                     onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
                     className="input-field"
@@ -537,7 +537,7 @@ export const Account: React.FC = () => {
                   <input
                     type="text"
                     required
-                    placeholder="400001"
+                    placeholder="700029"
                     value={newAddress.pincode}
                     onChange={(e) => setNewAddress({ ...newAddress, pincode: e.target.value })}
                     className="input-field font-mono"

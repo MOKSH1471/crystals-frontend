@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
               Dedicated to bringing high-frequency natural crystals, gold-inlaid Vastu pyrite art, and energized spiritual decor into modern Indian homes.
             </p>
             <p style={{ fontSize: '0.8125rem', color: 'var(--gold-bright)' }}>
-              Mumbai · Ahmedabad · Pan-India Delivery
+              Kolkata · Pan-India Delivery
             </p>
           </div>
 

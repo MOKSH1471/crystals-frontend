@@ -273,7 +273,7 @@ export const Checkout: React.FC = () => {
                       type="text"
                       name="city"
                       required
-                      placeholder="Mumbai"
+                      placeholder="Kolkata"
                       value={form.city}
                       onChange={handleChange}
                       className="input-field"
@@ -285,7 +285,7 @@ export const Checkout: React.FC = () => {
                       type="text"
                       name="state"
                       required
-                      placeholder="Maharashtra"
+                      placeholder="West Bengal"
                       value={form.state}
                       onChange={handleChange}
                       className="input-field"
@@ -297,7 +297,7 @@ export const Checkout: React.FC = () => {
                       type="text"
                       name="pincode"
                       required
-                      placeholder="400001"
+                      placeholder="700029"
                       value={form.pincode}
                       onChange={handleChange}
                       className="input-field font-mono"

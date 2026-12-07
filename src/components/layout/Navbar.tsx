@@ -136,6 +136,7 @@ export const Navbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   return (
+    <>
     <header
       role="banner"
       className="site-header"
@@ -175,7 +176,7 @@ export const Navbar: React.FC = () => {
 
       {/* Main Nav Container */}
       <div
-        className="container"
+        className="container navbar-main-row"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -298,7 +299,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Far Right: Action Icons (Theme Toggle, Account, Cart Badge, Mobile Hamburger) */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
+        <div className="navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
 
 
           {/* Theme Toggle Switch (Pill with Sun/Moon) */}
@@ -374,8 +375,71 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Sheet (Full-Height Sheet per PRD Mobile-First Spec) */}
-      {mobileMenuOpen && (
+      {/* Embedded CSS for Responsive Breakpoints & Focus States */}
+      <style>{`
+        .navbar-action-btn:hover {
+          background-color: var(--gold-tint) !important;
+          color: var(--gold-deep) !important;
+        }
+        .navbar-cart-btn:hover {
+          background-color: rgba(176, 141, 66, 0.16) !important;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(176, 141, 66, 0.15);
+        }
+        .nav-link-item {
+          white-space: nowrap !important;
+        }
+        .nav-link-item:hover {
+          color: var(--gold-deep) !important;
+        }
+        @media (max-width: 1280px) {
+          .brand-subtitle {
+            display: none !important;
+          }
+          .desktop-nav {
+            gap: 0.95rem !important;
+          }
+          .nav-link-item {
+            font-size: 0.8125rem !important;
+            padding: 4px 1px !important;
+          }
+        }
+        @media (max-width: 1140px) {
+          .desktop-nav {
+            gap: 0.65rem !important;
+          }
+          .nav-link-item {
+            font-size: 0.775rem !important;
+          }
+        }
+        @media (max-width: 1040px) {
+          .desktop-nav {
+            display: none !important;
+          }
+          #mobile-nav-toggle {
+            display: inline-flex !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .navbar-main-row {
+            height: 70px !important;
+          }
+          .navbar-main-row .brand-logo-img {
+            max-height: 44px !important;
+          }
+          .navbar-actions {
+            gap: 0.35rem !important;
+          }
+          .navbar-cart-btn {
+            padding: 6px 10px !important;
+            font-size: 0.8rem !important;
+          }
+        }
+      `}</style>
+    </header>
+
+    {/* Mobile Navigation Sheet (Rendered outside <header> so backdrop-filter doesn't trap fixed positioning) */}
+    {mobileMenuOpen && (
         <>
           <div
             className="nav-sheet-backdrop open"
@@ -541,54 +605,7 @@ export const Navbar: React.FC = () => {
         </div>
       </>
     )}
-
-      {/* Embedded CSS for Responsive Breakpoints & Focus States */}
-      <style>{`
-        .navbar-action-btn:hover {
-          background-color: var(--gold-tint) !important;
-          color: var(--gold-deep) !important;
-        }
-        .navbar-cart-btn:hover {
-          background-color: rgba(176, 141, 66, 0.16) !important;
-          transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(176, 141, 66, 0.15);
-        }
-        .nav-link-item {
-          white-space: nowrap !important;
-        }
-        .nav-link-item:hover {
-          color: var(--gold-deep) !important;
-        }
-        @media (max-width: 1280px) {
-          .brand-subtitle {
-            display: none !important;
-          }
-          .desktop-nav {
-            gap: 0.95rem !important;
-          }
-          .nav-link-item {
-            font-size: 0.8125rem !important;
-            padding: 4px 1px !important;
-          }
-        }
-        @media (max-width: 1140px) {
-          .desktop-nav {
-            gap: 0.65rem !important;
-          }
-          .nav-link-item {
-            font-size: 0.775rem !important;
-          }
-        }
-        @media (max-width: 1040px) {
-          .desktop-nav {
-            display: none !important;
-          }
-          #mobile-nav-toggle {
-            display: inline-flex !important;
-          }
-        }
-      `}</style>
-    </header>
+    </>
   );
 };
 

@@ -121,3 +121,35 @@
   pointer-events: none;
   will-change: opacity, transform;
 }
+
+@media (max-width: 768px) {
+  .scroll-expand__stage {
+    --se-title-size: clamp(1.65rem, 6.8vw, 2.35rem);
+  }
+
+  .scroll-expand__title {
+    padding: 0 8%;
+    line-height: 1.15;
+  }
+
+  .scroll-expand__overlay {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .scroll-expand__overlay h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .scroll-expand__overlay p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .scroll-expand__hint {
+    bottom: 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0 1rem;
+  }
+}
